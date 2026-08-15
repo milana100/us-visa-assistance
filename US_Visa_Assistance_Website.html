@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1F3C88">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Туристическая виза в США — Visa Assistance</title>
+  <style>
+    :root {
+      --navy: #1F3C88;
+      --light-blue: #DCE7F7;
+      --red: #E77B7B;
+      --yellow: #F4D35E;
+      --white: #FFFFFF;
+      --dark: #1E1E1E;
+      --soft: #F7F7F5;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, Helvetica, sans-serif;
+      color: var(--dark);
+      background: var(--white);
+    }
+    header {
+      height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4vw;
+      background: rgba(255,255,255,.97);
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: .4px;
+      color: var(--navy);
+      font-size: 20px;
+    }
+    .logo-mark {
+      width: 40px; height: 40px;
+      border: 3px solid var(--navy);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 21px;
+    }
+    nav { display: flex; align-items: center; gap: 30px; }
+    nav a {
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .nav-cta {
+      background: var(--navy);
+      color: var(--white) !important;
+      padding: 14px 20px;
+      border-radius: 9px;
+    }
+
+    .hero {
+      min-height: 100vh;
+      padding: 92px 7vw 50px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.97) 0%, rgba(255,255,255,.86) 42%, rgba(255,255,255,.05) 72%),
+        url("hero.jpg") center/cover no-repeat;
+    }
+    .hero-content {
+      width: min(650px, 55vw);
+      position: relative;
+      z-index: 2;
+      margin-top: -20px;
+    }
+    h1 {
+      font-size: clamp(48px, 6vw, 82px);
+      line-height: .98;
+      margin: 0 0 36px;
+      letter-spacing: -2px;
+    }
+    .subtitle {
+      font-size: clamp(20px, 2vw, 28px);
+      line-height: 1.5;
+      margin: 0 0 40px;
+      max-width: 670px;
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 28px;
+      background: var(--red);
+      color: white;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 20px;
+      padding: 20px 30px;
+      border-radius: 11px;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 10px 25px rgba(231,123,123,.25);
+    }
+    .cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(231,123,123,.30);
+    }
+    .arrow { font-size: 30px; line-height: 1; }
+    .scroll {
+      position: absolute;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 30px;
+      color: white;
+      text-shadow: 0 2px 8px #333;
+    }
+
+
+    .services {
+      padding: 100px 7vw;
+      background: var(--soft);
+    }
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section-heading {
+      max-width: 720px;
+      margin-bottom: 55px;
+    }
+    .eyebrow {
+      display: inline-block;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+    }
+    .section-heading h2 {
+      font-size: clamp(40px, 5vw, 58px);
+      line-height: 1.05;
+      margin: 0 0 18px;
+      letter-spacing: -1.5px;
+    }
+    .section-heading p {
+      font-size: 19px;
+      line-height: 1.6;
+      color: #4F5D73;
+      margin: 0;
+    }
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .service-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 30px;
+      min-height: 230px;
+      box-shadow: 0 8px 30px rgba(31,60,136,.07);
+      border: 1px solid rgba(31,60,136,.08);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 36px rgba(31,60,136,.12);
+    }
+    .service-number {
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+    }
+    .service-card h3 {
+      font-size: 22px;
+      line-height: 1.25;
+      margin: 0 0 12px;
+    }
+    .service-card p {
+      color: #5E6572;
+      font-size: 16px;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+
+    .process {
+      padding: 100px 7vw 110px;
+      background: #fff;
+    }
+    .process-heading {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 60px;
+    }
+    .timeline {
+      max-width: 1250px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .timeline-step {
+      flex: 1;
+      text-align: center;
+      min-width: 0;
+    }
+    .step-circle {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1px solid rgba(31,60,136,.12);
+      box-shadow: 0 10px 28px rgba(16,44,82,.09);
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+    .step-circle > span {
+      position: absolute;
+      top: -8px;
+      left: -3px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--red);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .step-icon {
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .timeline-step:nth-of-type(3) .step-icon {
+      font-size: 17px;
+      color: var(--red);
+    }
+    .timeline-step h3 {
+      font-size: 20px;
+      line-height: 1.25;
+      margin: 0 0 10px;
+    }
+    .timeline-step p {
+      max-width: 190px;
+      margin: 0 auto;
+      color: #5E6572;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .timeline-line {
+      flex: 0 1 90px;
+      height: 2px;
+      margin-top: 60px;
+      background: repeating-linear-gradient(90deg, #B8C7DF 0 4px, transparent 4px 9px);
+    }
+
+    .contact {
+      padding: 100px 7vw;
+      background: var(--soft);
+    }
+    .contact-layout {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+    .contact-copy h2 {
+      font-size: clamp(40px, 5vw, 58px);
+      line-height: 1.05;
+      letter-spacing: -1.5px;
+      margin: 0 0 20px;
+    }
+    .contact-copy > p {
+      color: #4F5D73;
+      font-size: 19px;
+      line-height: 1.65;
+      margin: 0 0 28px;
+    }
+    .contact-note {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding-left: 18px;
+      border-left: 3px solid var(--red);
+    }
+    .contact-note strong { font-size: 17px; }
+    .contact-note span { color: #5E6572; font-size: 15px; }
+    .lead-form {
+      background: #fff;
+      padding: 36px;
+      border-radius: 20px;
+      box-shadow: 0 18px 50px rgba(31,60,136,.11);
+    }
+    .lead-form label {
+      display: block;
+      font-weight: 700;
+      font-size: 14px;
+      margin: 0 0 8px;
+    }
+    .lead-form input {
+      width: 100%;
+      border: 1px solid #C9D6EA;
+      border-radius: 9px;
+      padding: 15px 16px;
+      margin-bottom: 20px;
+      font: inherit;
+      color: var(--navy);
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .lead-form input:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(220,231,247,.85);
+    }
+    .form-submit {
+      width: 100%;
+      border: 0;
+      border-radius: 9px;
+      background: var(--red);
+      color: #fff;
+      padding: 17px 20px;
+      font: inherit;
+      font-weight: 800;
+      font-size: 17px;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(231,123,123,.25);
+    }
+    .form-submit span { margin-left: 12px; font-size: 23px; }
+    .lead-form small {
+      display: block;
+      color: #8a98aa;
+      font-size: 11px;
+      line-height: 1.45;
+      margin-top: 14px;
+    }
+    .form-status {
+      margin: 12px 0 0;
+      font-size: 13px;
+      color: var(--navy);
+      text-align: center;
+    }
+
+    .contact {
+      min-height: 55vh;
+      padding: 80px 7vw;
+      background: var(--soft);
+      display: grid;
+      place-items: center;
+      text-align: center;
+    }
+    .contact-card {
+      max-width: 650px;
+      background: white;
+      padding: 45px;
+      border-radius: 20px;
+      box-shadow: 0 12px 40px rgba(16,44,82,.08);
+    }
+    .contact h2 { font-size: 40px; margin: 0 0 15px; }
+    .contact p { font-size: 18px; line-height: 1.6; margin-bottom: 28px; }
+    footer {
+      padding: 25px;
+      text-align: center;
+      font-size: 13px;
+      color: #5E6572;
+      background: white;
+    }
+
+    @media (max-width: 850px) {
+
+      .hero-content {
+        margin-left: 0;
+        padding: 24px 22px 28px;
+        background: rgba(255,255,255,.72);
+      }
+      .hero-content::before {
+        margin-bottom: 16px;
+      }
+
+
+      .process { padding: 70px 20px; }
+      .process-heading { margin-bottom: 38px; }
+      .timeline { display: block; }
+      .timeline-step { margin-bottom: 28px; }
+      .timeline-line {
+        width: 2px;
+        height: 32px;
+        margin: -16px auto 16px;
+        background: repeating-linear-gradient(0deg, #B8C7DF 0 4px, transparent 4px 9px);
+      }
+      .step-circle { width: 95px; height: 95px; }
+      .contact { padding: 70px 20px; }
+      .contact-layout { grid-template-columns: 1fr; gap: 40px; }
+      .lead-form { padding: 26px 22px; }
+
+
+      .services { padding: 70px 20px; }
+      .section-heading { margin-bottom: 35px; }
+      .section-heading p { font-size: 17px; }
+      .service-grid { grid-template-columns: 1fr; gap: 14px; }
+      .service-card { min-height: auto; padding: 25px; }
+
+      header { height: 76px; padding: 0 20px; }
+      nav a:not(.nav-cta) { display: none; }
+      .hero {
+        min-height: 100svh;
+        padding: 100px 25px 60px;
+        align-items: flex-end;
+        background:
+          linear-gradient(180deg, rgba(255,255,255,.88) 0%, rgba(255,255,255,.78) 40%, rgba(255,255,255,.12) 100%),
+          url("hero.jpg") 64% center/cover no-repeat;
+      }
+      .hero-content { width: 100%; margin: 0; padding-bottom: 25px; }
+      h1 { font-size: clamp(44px, 13vw, 65px); margin-bottom: 22px; }
+      .subtitle { font-size: 19px; margin-bottom: 28px; }
+      .cta { font-size: 17px; padding: 17px 22px; gap: 18px; }
+  
+    .services {
+      padding: 100px 7vw;
+      background: var(--soft);
+    }
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section-heading {
+      max-width: 720px;
+      margin-bottom: 55px;
+    }
+    .eyebrow {
+      display: inline-block;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+    }
+    .section-heading h2 {
+      font-size: clamp(40px, 5vw, 58px);
+      line-height: 1.05;
+      margin: 0 0 18px;
+      letter-spacing: -1.5px;
+    }
+    .section-heading p {
+      font-size: 19px;
+      line-height: 1.6;
+      color: #4F5D73;
+      margin: 0;
+    }
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .service-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 30px;
+      min-height: 230px;
+      box-shadow: 0 8px 30px rgba(31,60,136,.07);
+      border: 1px solid rgba(31,60,136,.08);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 36px rgba(31,60,136,.12);
+    }
+    .service-number {
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+    }
+    .service-card h3 {
+      font-size: 22px;
+      line-height: 1.25;
+      margin: 0 0 12px;
+    }
+    .service-card p {
+      color: #5E6572;
+      font-size: 16px;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .contact { padding: 60px 20px; }
+      .contact-card { padding: 32px 22px; }
+    }
+  
+    /* Final brand polish */
+    header {
+      border-bottom: 1px solid rgba(31,60,136,.08);
+      backdrop-filter: blur(10px);
+    }
+    nav a:not(.nav-cta) {
+      transition: color .2s ease;
+    }
+    nav a:not(.nav-cta):hover {
+      color: var(--red);
+    }
+    .logo-mark {
+      background: var(--light-blue);
+      border-color: var(--navy);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      right: 7%;
+      top: 18%;
+      border-radius: 50%;
+      background: rgba(244,211,94,.18);
+      filter: blur(2px);
+      pointer-events: none;
+    }
+    .hero h1 {
+      color: var(--navy);
+    }
+    .cta,
+    .form-submit {
+      background: var(--red);
+    }
+    .eyebrow::after {
+      content: "";
+      display: block;
+      width: 42px;
+      height: 3px;
+      margin-top: 9px;
+      border-radius: 4px;
+      background: var(--yellow);
+    }
+    .service-card:nth-child(3n+2) .service-number {
+      color: var(--red);
+    }
+    .service-card:nth-child(3n) .service-number {
+      color: #B78D00;
+    }
+    .step-circle > span {
+      background: var(--red);
+    }
+    .step-icon {
+      color: var(--navy);
+    }
+    .contact-note {
+      border-left-color: var(--red);
+    }
+    .contact-note strong {
+      color: var(--navy);
+    }
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,.78);
+    }
+
+  
+    /* Hero visual refinement */
+    .hero {
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.98) 0%, rgba(255,255,255,.90) 37%, rgba(255,255,255,.18) 70%, rgba(31,60,136,.05) 100%),
+        url("hero.jpg") center/cover no-repeat;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: min(58vw, 760px);
+      height: min(78vh, 760px);
+      right: -7%;
+      top: 12%;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 55% 42%, rgba(220,231,247,.34) 0 18%, transparent 19%),
+        radial-gradient(circle at 55% 42%, rgba(31,60,136,.08) 0 39%, transparent 40%),
+        radial-gradient(circle at 55% 42%, rgba(244,211,94,.14) 0 57%, transparent 58%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .hero-content {
+      background: rgba(255,255,255,.55);
+      backdrop-filter: blur(3px);
+      border-radius: 20px;
+      padding: 34px 38px 38px;
+      margin-left: -38px;
+      box-shadow: 0 18px 50px rgba(31,60,136,.06);
+    }
+    .hero-content::before {
+      content: "";
+      display: block;
+      width: 54px;
+      height: 4px;
+      border-radius: 4px;
+      background: var(--yellow);
+      margin-bottom: 22px;
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-mark">◎</div>
+    <div>US VISA<br><span style="color:#df2027;font-size:13px;letter-spacing:2px;">ASSISTANCE</span></div>
+  </div>
+  <nav>
+    <a href="#about">О нас</a>
+    <a href="#services">Услуги</a>
+    <a href="#process">Процесс</a>
+    <a href="#why">Почему мы</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Контакты</a>
+    <a class="nav-cta" href="#contact">Связаться с нами</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="about">
+    <div class="hero-content">
+      <h1>Туристическая<br>виза в США</h1>
+      <p class="subtitle">
+        Помогаем пройти весь процесс оформления визы B1/B2:
+        от подготовки документов до записи на интервью.
+      </p>
+      <a class="cta" href="#contact">
+        Получить консультацию <span class="arrow">→</span>
+      </a>
+    </div>
+    <div class="scroll">⌄</div>
+  </section>
+
+
+  <section class="services" id="services">
+    <div class="section-inner">
+      <div class="section-heading">
+        <h2>Как мы помогаем</h2>
+        <p>Всё необходимое для оформления визы B1/B2 — в одном месте, с понятными шагами и поддержкой на каждом этапе.</p>
+      </div>
+
+      <div class="service-grid">
+        <div class="service-card">
+          <div class="service-number">01</div>
+          <h3>Личный менеджер</h3>
+          <p>Персональный менеджер на период оформления визы — отвечает на вопросы и помогает пройти каждый этап.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-number">02</div>
+          <h3>Заполнение анкеты DS-160</h3>
+          <p>Помогаем подготовить и заполнить анкету DS-160 внимательно и последовательно.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-number">03</div>
+          <h3>Создание личного кабинета</h3>
+          <p>Помогаем создать и настроить личный кабинет для дальнейших действий по заявлению.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-number">04</div>
+          <h3>Консульский сбор</h3>
+          <p>Подсказываем порядок оплаты консульского сбора и необходимые дальнейшие шаги.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-number">05</div>
+          <h3>Запись на интервью</h3>
+          <p>Помогаем с процессом записи на собеседование в консульство.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-number">06</div>
+          <h3>Подготовка к интервью</h3>
+          <p>Разбираем основные вопросы и помогаем подготовиться к собеседованию с консулом.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="process" id="process">
+    <div class="section-inner">
+      <div class="section-heading process-heading">
+        <span class="eyebrow">ШАГ ЗА ШАГОМ</span>
+        <h2>Как проходит процесс</h2>
+        <p>Простая и понятная последовательность действий — мы сопровождаем вас на каждом этапе.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-step">
+          <div class="step-circle"><span>1</span><div class="step-icon">✎</div></div>
+          <h3>Заявка</h3>
+          <p>Вы оставляете заявку на сайте, и мы связываемся с вами.</p>
+        </div>
+        <div class="timeline-line"></div>
+        <div class="timeline-step">
+          <div class="step-circle"><span>2</span><div class="step-icon">▱</div></div>
+          <h3>Подготовка документов</h3>
+          <p>Помогаем собрать и подготовить необходимые документы.</p>
+        </div>
+        <div class="timeline-line"></div>
+        <div class="timeline-step">
+          <div class="step-circle"><span>3</span><div class="step-icon">DS-160</div></div>
+          <h3>DS-160</h3>
+          <p>Заполняем анкету вместе с вами и проверяем её на ошибки.</p>
+        </div>
+        <div class="timeline-line"></div>
+        <div class="timeline-step">
+          <div class="step-circle"><span>4</span><div class="step-icon">◷</div></div>
+          <h3>Запись на интервью</h3>
+          <p>Помогаем записаться на собеседование в удобную дату.</p>
+        </div>
+        <div class="timeline-line"></div>
+        <div class="timeline-step">
+          <div class="step-circle"><span>5</span><div class="step-icon">◯</div></div>
+          <h3>Интервью</h3>
+          <p>Вы проходите собеседование в Посольстве или Консульстве США.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="contact" id="contact">
+    <div class="contact-layout">
+      <div class="contact-copy">
+        <span class="eyebrow">ОСТАВЬТЕ ЗАЯВКУ</span>
+        <h2>Готовы начать оформление?</h2>
+        <p>Оставьте свои контактные данные. Наш менеджер свяжется с вами, чтобы ответить на вопросы и обсудить дальнейшие шаги.</p>
+        <div class="contact-note">
+          <strong>Персональный подход</strong>
+          <span>Мы свяжемся с вами удобным для вас способом.</span>
+        </div>
+      </div>
+
+      <form class="lead-form" id="leadForm">
+        <label for="name">Имя</label>
+        <input id="name" name="name" type="text" placeholder="Ваше имя" required>
+
+        <label for="phone">Телефон</label>
+        <input id="phone" name="phone" type="tel" placeholder="+1 (___) ___-____" required>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="your@email.com" required>
+
+        <button class="form-submit" type="submit">Оставить заявку <span>→</span></button>
+        <p class="form-status" id="formStatus" aria-live="polite"></p>
+        <small>Нажимая «Оставить заявку», вы соглашаетесь на обработку предоставленных контактных данных для связи с вами.</small>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 US Visa Assistance · Информационная и административная помощь.
+    Решение о выдаче визы принимает только правительство США.
+  </footer>
+</main>
+
+
+<script>
+  document.getElementById("leadForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const name = document.getElementById("name").value.trim();
+    const status = document.getElementById("formStatus");
+    status.textContent = name
+      ? "Спасибо, " + name + "! Заявка заполнена. Подключите email/CRM, чтобы получать заявки."
+      : "Пожалуйста, заполните форму.";
+  });
+</script>
+
+</body>
+</html>
